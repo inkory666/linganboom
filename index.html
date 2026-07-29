@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff9eb5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="灵感boom" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>灵感boom · 灵感工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== 封面（契合“boom”主题：灵感砰地炸开） ========== -->
+  <section id="cover" class="cover">
+    <div class="cover-bubble b1"></div>
+    <div class="cover-bubble b2"></div>
+    <div class="cover-bubble b3"></div>
+    <div class="cover-bubble b4"></div>
+
+    <div class="cover-inner">
+      <div class="boom-mark" id="boomMark">
+        <span class="spark s1">✨</span>
+        <span class="spark s2">⭐</span>
+        <span class="spark s3">💫</span>
+        <span class="spark s4">🌟</span>
+        <span class="bulb">💡</span>
+        <span class="boom-text">BOOM!</span>
+      </div>
+
+      <h1 class="cover-title">灵感<span class="boom-word">boom</span></h1>
+      <p class="cover-sub">让每一个灵感，都“砰”地一下冒出来 🌸</p>
+
+      <button class="enter-btn" id="enterBtn">进入工作台 →</button>
+      <p class="cover-tip">轻触上方灯泡，先来一发灵感爆炸～</p>
+    </div>
+  </section>
+
+  <!-- ========== 应用主体 ========== -->
+  <section id="app" class="app hidden">
+    <!-- 上侧任务栏：日历 + 时间工具 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo-mini">💡</span>
+        <span class="app-name">灵感boom</span>
+      </div>
+      <div class="topbar-tools">
+        <button class="tool-btn" id="calBtn" title="日历">📅 <span id="calDate"></span></button>
+        <button class="tool-btn" id="clockBtn" title="时间工具">⏰ <span id="clockTime">00:00:00</span></button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- 左侧任务栏 -->
+      <nav class="sidebar" id="sidebar">
+        <button class="nav-item active" data-tab="inspire">
+          <span class="nav-emoji">💡</span>
+          <span class="nav-label">灵感台</span>
+        </button>
+        <button class="nav-item" data-tab="sew">
+          <span class="nav-emoji">🧵</span>
+          <span class="nav-label">缝纫台</span>
+        </button>
+        <button class="nav-item" data-tab="create">
+          <span class="nav-emoji">🎨</span>
+          <span class="nav-label">创建台</span>
+        </button>
+        <button class="nav-item" data-tab="result">
+          <span class="nav-emoji">🏆</span>
+          <span class="nav-label">成果台</span>
+        </button>
+      </nav>
+
+      <!-- 中间内容区 -->
+      <main class="content" id="content">
+        <!-- 各面板由 JS 渲染 -->
+      </main>
+    </div>
+  </section>
+
+  <!-- 日历弹层 -->
+  <div class="modal-mask hidden" id="calModal">
+    <div class="modal card-pop">
+      <div class="modal-head">
+        <span>📅 我的日历</span>
+        <button class="modal-close" data-close="calModal">✕</button>
+      </div>
+      <div class="cal-nav">
+        <button id="calPrev">◀</button>
+        <span id="calMonthLabel"></span>
+        <button id="calNext">▶</button>
+      </div>
+      <div class="cal-week">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-events" id="calEvents"></div>
+    </div>
+  </div>
+
+  <!-- 时间工具弹层 -->
+  <div class="modal-mask hidden" id="timeModal">
+    <div class="modal card-pop">
+      <div class="modal-head">
+        <span>⏰ 时间工具</span>
+        <button class="modal-close" data-close="timeModal">✕</button>
+      </div>
+      <div class="clock-big" id="clockBig">00:00:00</div>
+      <div class="clock-date" id="clockDate"></div>
+
+      <div class="timer-box">
+        <div class="timer-title">🍅 番茄专注计时</div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+          <button class="mini-btn" id="timerStart">开始</button>
+          <button class="mini-btn" id="timerReset">重置</button>
+        </div>
+        <div class="timer-modes">
+          <button class="mode-btn" data-min="25">专注 25</button>
+          <button class="mode-btn" data-min="5">休息 5</button>
+          <button class="mode-btn" data-min="15">小憩 15</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 飘落提示 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
